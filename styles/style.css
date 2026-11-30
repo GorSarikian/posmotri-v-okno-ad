@@ -9,9 +9,14 @@ html {
 }
 
 .page {
-  inline-size: 1200px;
-  block-size: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  max-inline-size: 1200px;
+  min-block-size: 100%;
   margin: auto;
+  padding: 24px 30px;
   color: #fff;
   font-family: 'Fira Sans Condensed', sans-serif;
   font-size: 18px;
@@ -35,6 +40,293 @@ fieldset {
 ul,
 ol {
   list-style: none;
+}
+
+.content {
+  display: flex;
+  align-items: flex-end;
+  gap: 30px;
+  inline-size: 100%;
+}
+
+.result {
+  flex: 0 1 711px;
+  min-inline-size: 0;
+}
+
+.result__video-container {
+  position: relative;
+  aspect-ratio: 711 / 386;
+  margin-block-end: 16px;
+}
+
+.result__video {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.search-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px 16px;
+}
+
+.search-form__fieldset {
+  min-inline-size: 0;
+  border: 0;
+}
+
+.search-form__fieldset-title {
+  margin-block-end: 5px;
+  font-size: inherit;
+  font-weight: 400;
+}
+
+.search-form__label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+}
+
+.search-form__label:has(> :focus-visible) {
+  outline: 1px solid currentColor;
+  outline-offset: 1px;
+}
+
+.search-form__textfield {
+  appearance: none;
+  inline-size: 225px;
+  max-inline-size: 100%;
+  padding: 0;
+  border: 0;
+  border-block: 1px solid currentColor;
+  border-radius: 0;
+  color: inherit;
+  font: inherit;
+  background-color: transparent;
+}
+
+.search-form__textfield::placeholder {
+  color: rgb(255 255 255 / 0.7);
+}
+
+.search-form__label:has(> :focus-visible) > .search-form__textfield {
+  outline: none;
+}
+
+.search-form__checkbox-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 15px;
+}
+
+.search-form__checkbox-list .search-form__label {
+  cursor: pointer;
+}
+
+.search-form__checkbox-list .search-form__label:hover .search-form__label-text {
+  text-decoration: underline;
+}
+
+.search-form__pseudo-checkbox {
+  flex: none;
+  inline-size: 19px;
+  block-size: 19px;
+  padding: 1px;
+  border: 1px solid currentColor;
+}
+
+.search-form__pseudo-checkbox::after {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  background-color: currentColor;
+  opacity: 0;
+  content: '';
+}
+
+.search-form__checkbox:checked + .search-form__pseudo-checkbox::after {
+  opacity: 1;
+}
+
+@supports not selector(:has(*)) {
+  .search-form__checkbox:focus-visible + .search-form__pseudo-checkbox {
+    outline: 1px solid currentColor;
+    outline-offset: 1px;
+  }
+}
+
+.button {
+  min-block-size: 34px;
+  padding: 0 8px;
+  border: 1px solid currentColor;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  background-color: transparent;
+  cursor: pointer;
+}
+
+.search-form__submit-button {
+  align-self: flex-end;
+  inline-size: 194px;
+  max-inline-size: 100%;
+}
+
+.content__details {
+  display: flex;
+  flex: 1 1 399px;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-self: stretch;
+  gap: 26px;
+  min-inline-size: 0;
+}
+
+.title {
+  font-family: Oswald, sans-serif;
+  font-size: 75px;
+  font-weight: 700;
+  line-height: 0.94;
+  text-transform: uppercase;
+}
+
+.content__accent {
+  color: #545050;
+}
+
+.content__list-container {
+  position: relative;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 30px;
+  block-size: 298px;
+  padding-block: 2px;
+  overflow-y: auto;
+}
+
+.content__list {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.content__list-item {
+  padding-inline: 3px;
+}
+
+.content__card-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.content__card-link_current,
+.content__card-link:active,
+.button:active {
+  background-color: #545050;
+}
+
+.content__card-link:hover,
+.button:hover {
+  text-decoration: underline;
+}
+
+.content__card-link:focus:not(:focus-visible),
+.button:focus:not(:focus-visible),
+.search-form__textfield:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.content__card-link:focus-visible,
+.button:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 1px;
+}
+
+.content__video-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+}
+
+.content__video-card-description-container {
+  flex-grow: 1;
+  min-inline-size: 0;
+}
+
+.content__video-card-title {
+  overflow: hidden;
+  font-family: Oswald, sans-serif;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.content__video-card-description {
+  display: -webkit-box;
+  overflow: hidden;
+  line-height: 0.9;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+}
+
+.content__video-card-thumbnail {
+  flex: none;
+  inline-size: 194px;
+  max-inline-size: 50%;
+  block-size: 103px;
+  object-fit: cover;
+  object-position: center;
+}
+
+.more-button {
+  flex: none;
+  inline-size: 100%;
+}
+
+.more-button:focus-visible {
+  outline-offset: -4px;
+}
+
+.visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 820px) {
+  .content {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .result,
+  .content__details {
+    flex: none;
+  }
+
+  .title {
+    font-size: clamp(3rem, 1rem + 10vw, 4.6875rem);
+  }
 }
 
 /* Кастомный скроллбар */
